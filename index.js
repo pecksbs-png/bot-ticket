@@ -3,6 +3,18 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
+const express = require("express");
+const app = express();
+
+app.get("/", (req, res) => {
+    res.send("Bot está online!");
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Servidor web rodando na porta ${PORT}`);
+});
+
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
